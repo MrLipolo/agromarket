@@ -1,8 +1,8 @@
 import { http, HttpResponse } from 'msw';
 
 export const products = [
-  { id: 1, name: 'Мёд гречишный', price: 3500, category: 'Мёд', image: '' },
-  { id: 2, name: 'Картофель молодой', price: 250, category: 'Овощи', image: '' },
+  { id: 1, name: 'Мёд гречишный', price: 3500, category: 'Мёд', image: '', stock: 20 },
+  { id: 2, name: 'Картофель молодой', price: 250, category: 'Овощи', image: '', stock: 20 },
 ];
 
 export const handlers = [
@@ -16,4 +16,5 @@ export const handlers = [
   }),
   http.post('*/api/auth/register', () => HttpResponse.json({ error: 'Ошибка проверки данных' }, { status: 400 })),
   http.post('*/api/orders', () => HttpResponse.json({ id: 1 }, { status: 201 })),
+  http.post('*/api/orders/checkout', () => HttpResponse.json({ id: 12, total: 3500 }, { status: 201 })),
 ];

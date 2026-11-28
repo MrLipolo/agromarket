@@ -5,7 +5,9 @@ function ProductCard({ product, onAdd, featured }) {
       <img src={product.image} alt={product.name} />
       <h3>{product.name}</h3>
       <p>{product.price} тг</p>
-      <button onClick={() => onAdd(product)}>В корзину</button>
+      <button onClick={() => onAdd(product)} disabled={Number(product.stock || 0) < 1}>
+        {Number(product.stock || 0) < 1 ? 'Нет в наличии' : 'В корзину'}
+      </button>
     </article>
   );
 }
