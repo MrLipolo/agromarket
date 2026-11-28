@@ -13,7 +13,7 @@ export default function AddProductForm({ onAdded }) {
     try {
       const product = await apiFetch('/products', {
         method: 'POST',
-        body: JSON.stringify({ ...data, price: Number(data.price) }),
+        body: JSON.stringify({ ...data, price: Number(data.price), stock: Number(data.stock) }),
       });
 
       onAdded(product);
@@ -30,6 +30,7 @@ export default function AddProductForm({ onAdded }) {
       <input name="category" placeholder="Категория" />
       <input name="price" type="number" min="0" placeholder="Цена, ₸" required />
       <input name="unit" placeholder="Единица (кг, л)" defaultValue="кг" />
+      <input name="stock" type="number" min="0" placeholder="Остаток" defaultValue="0" required />
       {error && <p className="error" style={{ color: 'red' }}>{error}</p>}
       <button type="submit">Добавить</button>
     </form>

@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import ProductCard from './ProductCard.jsx';
 
-const product = { id: 1, name: 'Мёд гречишный', price: 3500, image: '' };
+const product = { id: 1, name: 'Мёд гречишный', price: 3500, image: '', stock: 4 };
 
 describe('ProductCard', () => {
   test('показывает название и цену', () => {

@@ -4,11 +4,14 @@ import LoginForm from './components/LoginForm.jsx';
 import AddProductForm from './components/AddProductForm.jsx';
 import ProductCard from './components/ProductCard.jsx';
 import ContactForm from './components/ContactForm.jsx';
+import Cart from './components/Cart.jsx';
+import { useCart } from './context/CartContext.jsx';
 
 export default function App() {
+  const cart = useCart();
   const [products, setProducts] = useState([]);
   const [search, setSearch] = useState('');
-  const [selectedProduct, setSelectedProduct] = useState(null);
+  const [selectedProduct] = useState(null);
   const [user, setUser] = useState(() => JSON.parse(localStorage.getItem('user') || 'null'));
 
   // Загрузка товаров и проверка токена при запуске приложения
@@ -75,6 +78,8 @@ export default function App() {
           />
         </section>
 
+        <Cart />
+
         {/* Форма добавления товара (только для Администратора) */}
         {user?.role === 'admin' && (
           <section className="admin-section">
@@ -90,7 +95,7 @@ export default function App() {
               <ProductCard
                 key={product.id}
                 product={product}
-                onSelect={(p) => setSelectedProduct(p)}
+                onAdd={cart.add}
               />
             ))}
           </div>

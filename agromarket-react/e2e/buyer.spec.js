@@ -8,6 +8,19 @@ test('главная страница и каталог загружаются',
   await expect(page).toHaveTitle(/АгроМаркет|AgroMarket/i);
 });
 
+test('покупатель видит сохранённую корзину и состояние пустого заказа', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'Корзина' })).toBeVisible();
+  await expect(page.getByText('Корзина пуста')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Каталог продукции' })).toBeVisible();
+});
+
+test('@smoke production сайт открывает каталог без изменения данных', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: /АгроМаркет/i })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Каталог продукции' })).toBeVisible();
+});
+
 test('прямой переход на страницу входа возвращает статус 200', async ({ page }) => {
   const response = await page.goto('/login');
   expect(response.status()).toBe(200);
