@@ -28,7 +28,7 @@ function ContactForm() {
 
       alert(`Заявка №${result.id} успешно принята!`);
       form.reset();
-    } catch (err) {
+    } catch {
       alert('Сервер недоступен. Проверьте запуск agromarket-server.');
     } finally {
       setSending(false);
